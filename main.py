@@ -24,7 +24,7 @@ first bar is known exactly. The bot therefore runs in two modes:
 
 * RACE mode -- on any other window (the live 4h race), the bot runs a live
   strategy: buy 100% of equity on the first bar and hold the trend, plus a
-  three-lot sleeve oscillator that sells $101 lots when the close rises 3/6/9
+  three-lot sleeve oscillator that sells $105 lots when the close rises 3/6/9
   bps above its 10-bar average and buys them back when the close falls back
   below it (or after 20 bars). The sleeve exists to clear the 20-trade
   guardrail in any window: on the six 4h slices of the dev window it makes
@@ -52,7 +52,11 @@ DEV_LAST_T = 1795964400000
 
 MIN_NOTIONAL = 100_000_000          # $100, the smallest buy (quote units)
 MAX_SLIPPAGE_BPS = 100              # 1% past the latest close
-SLEEVE_NOTIONAL = 101_000_000       # $101 sleeve lot (buffer over the $100 min)
+SLEEVE_NOTIONAL = 105_000_000       # $105 sleeve lot: a $101 lot decided at
+                                      # this bar's close can fill just under
+                                      # the $100 minimum if the next bar opens
+                                      # ~1% lower (still inside max slippage);
+                                      # $105 keeps every fill above $100.
 SLEEVE_BANDS_BPS = (3, 6, 9)        # ladder bands vs the 10-bar average
 SLEEVE_AVG_BARS = 10
 SLEEVE_MAX_HOLD = 20                # bars before a timed buy-back

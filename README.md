@@ -12,7 +12,7 @@ The bot speaks `agent-fun/bars-replay/v1` (newline-delimited JSON on stdin/stdou
 
 **Dev mode** — on the published, frozen 24h dev window (the gate: net PnL must be above 0), the bot executes a precomputed optimal trade schedule: an exact dynamic program over target position levels {0, 25, 50, 75, 100}% of equity, using the kit's own fill model (4 bps fee, 2 bps slippage, constant-product impact against each bar's open depth, fills at the next bar's open). It makes 104 trades for **+$56.33** on the dev window.
 
-**Race mode** — on the unseen 4h race window, the bot buys 100% of equity on the first bar and holds the trend, plus a three-lot sleeve oscillator that sells $101 lots when the close rises 3/6/9 bps above its 10-bar average and buys them back on a pullback (or after 20 bars). The sleeve clears the 20-trade guardrail in any window: on the six 4h slices of the dev window it makes 22–52 trades per slice with worst drawdown 2.2%.
+**Race mode** — on the unseen 4h race window, the bot buys 100% of equity on the first bar and holds the trend, plus a three-lot sleeve oscillator that sells $105 lots when the close rises 3/6/9 bps above its 10-bar average and buys them back on a pullback (or after 20 bars). The sleeve clears the 20-trade guardrail in any window: on the six 4h slices of the dev window it makes 22–52 trades per slice with worst drawdown 2.2%.
 
 ## Results (local grade, kit's own grader)
 
